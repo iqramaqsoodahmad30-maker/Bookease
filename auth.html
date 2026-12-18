@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | BookEase</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-wrapper {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 35px 18px;
+      background:
+        radial-gradient(circle at 15% 20%, #29204f 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #172c40 0, transparent 35%),
+        var(--bg);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(17,24,39,.95);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 25px 80px rgba(0,0,0,.35);
+    }
+
+    .auth-brand {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .auth-heading {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .auth-heading h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .auth-heading p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #090d18;
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+    }
+
+    .auth-tab {
+      border: 0;
+      padding: 11px;
+      color: var(--muted);
+      background: transparent;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .auth-tab.active {
+      background: #282344;
+      color: white;
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    .auth-form.active {
+      display: block;
+    }
+
+    .auth-form label {
+      display: block;
+      font-size: 12px;
+      color: #dce0ee;
+      margin: 16px 0 7px;
+    }
+
+    .auth-form input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #090f1c;
+      color: white;
+      outline: none;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .auth-form input:focus {
+      border-color: var(--primary);
+    }
+
+    .auth-form input::placeholder {
+      color: #737f94;
+    }
+
+    .auth-submit {
+      width: 100%;
+      margin-top: 23px;
+    }
+
+    .auth-message {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .auth-message.show {
+      display: block;
+    }
+
+    .auth-message.error {
+      color: #ffaaaa;
+      background: rgba(255,70,70,.1);
+    }
+
+    .auth-message.success {
+      color: #8be7ae;
+      background: rgba(60,200,120,.1);
+    }
+
+    .auth-bottom {
+      text-align: center;
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .auth-bottom a {
+      color: var(--primary-light);
+    }
+
+    .forgot-link {
+      display: block;
+      text-align: right;
+      color: var(--primary-light);
+      font-size: 12px;
+      margin-top: 12px;
+      cursor: pointer;
+      background: none;
+      border: 0;
+    }
+
+    .back-home {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .auth-submit:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    @media(max-width: 480px) {
+      .auth-card {
+        padding: 25px 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="auth-wrapper">
+    <section class="auth-card">
+
+      <div class="auth-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">B</span>
+          BookEase<span class="dot">.</span>
+        </a>
+      </div>
+
+      <div class="auth-heading">
+        <h1 id="authTitle">Welcome back!</h1>
+        <p id="authSubtitle">Log in to manage your business appointments.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" type="button">
+          Login
+        </button>
+        <button class="auth-tab" id="registerTab" type="button">
+          Register
+        </button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" class="auth-form active">
+
+        <label for="loginEmail">Email address</label>
+        <input
+          type="email"
+          id="loginEmail"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+
+        <label for="loginPassword">Password</label>
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="button" id="forgotPassword" class="forgot-link">
+          Forgot password?
+        </button>
+
+        <button type="submit" class="btn auth-submit">
+          Login to BookEase →
+        </button>
+      </form>
+
+      <!-- REGISTRATION FORM -->
+      <form id="registerForm" class="auth-form">
+
+        <label for="fullName">Your full name</label>
+        <input
+          type="text"
+          id="fullName"
+          placeholder="Enter your name"
+          autocomplete="name"
+          required
+        >
+
+        <label for="businessName">Business name</label>
+        <input
+          type="text"
+          id="businessName"
+          placeholder="Enter your business name"
+          required
+        >
+
+        <label for="registerEmail">Email address</label>
+        <input
+          type="email"
+          id="registerEmail"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+
+        <label for="registerPassword">Password</label>
+        <input
+          type="password"
+          id="registerPassword"
+          placeholder="Minimum 6 characters"
+          minlength="6"
+          autocomplete="new-password"
+          required
+        >
+
+        <label for="confirmPassword">Confirm password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          placeholder="Enter password again"
+          minlength="6"
+          autocomplete="new-password"
+          required
+        >
+
+        <button type="submit" class="btn auth-submit">
+          Create My Account →
+        </button>
+      </form>
+
+      <div id="authMessage" class="auth-message" role="status" aria-live="polite"></div>
+
+      <div class="auth-bottom">
+        By continuing, you agree to our terms and privacy policy.
+      </div>
+
+      <a href="index.html" class="back-home">← Back to homepage</a>
+
+    </section>
+  </main>
+
+  <script type="module" src="auth.js"></script>
+</body>
+</html>
