@@ -17,31 +17,29 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-// 1. REPLACE WITH YOUR OWN FIREBASE CONFIGURATION
+// FIREBASE CONFIGURATION
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyCRRfVI6eiYu3N1sp0F5JqlDlFwtgXqIo8",
+  authDomain: "bookease-357cf.firebaseapp.com",
+  projectId: "bookease-357cf",
+  storageBucket: "bookease-357cf.firebasestorage.app",
+  messagingSenderId: "388909112879",
+  appId: "1:388909112879:web:ab44dbd825d075920930da"
 };
 
-// 2. INITIALIZE FIREBASE
+// INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// 3. GET PAGE ELEMENTS
+// PAGE ELEMENTS
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
 const loginTab = document.getElementById("loginTab");
 const registerTab = document.getElementById("registerTab");
 const authMessage = document.getElementById("authMessage");
-
 const authTitle = document.getElementById("authTitle");
 const authSubtitle = document.getElementById("authSubtitle");
-
 const forgotPassword = document.getElementById("forgotPassword");
 
 function showMessage(message, type = "error") {
@@ -51,6 +49,7 @@ function showMessage(message, type = "error") {
   authMessage.className = `auth-message show ${type}`;
 }
 
+// LOGIN AND REGISTER TABS
 function showTab(tab) {
   if (!loginForm || !registerForm) return;
 
@@ -59,24 +58,30 @@ function showTab(tab) {
   loginForm.classList.toggle("active", isLogin);
   registerForm.classList.toggle("active", !isLogin);
 
-  loginTab.classList.toggle("active", isLogin);
-  registerTab.classList.toggle("active", !isLogin);
+  loginTab?.classList.toggle("active", isLogin);
+  registerTab?.classList.toggle("active", !isLogin);
 
-  authTitle.textContent = isLogin
-    ? "Welcome back!"
-    : "Create your account";
+  if (authTitle) {
+    authTitle.textContent = isLogin
+      ? "Welcome back!"
+      : "Create your account";
+  }
 
-  authSubtitle.textContent = isLogin
-    ? "Log in to manage your business appointments."
-    : "Start managing your appointments with BookEase.";
+  if (authSubtitle) {
+    authSubtitle.textContent = isLogin
+      ? "Log in to manage your business appointments."
+      : "Start managing your appointments with BookEase.";
+  }
 
-  authMessage.className = "auth-message";
+  if (authMessage) {
+    authMessage.className = "auth-message";
+  }
 }
 
 loginTab?.addEventListener("click", () => showTab("login"));
 registerTab?.addEventListener("click", () => showTab("register"));
 
-// 4. REGISTER NEW BUSINESS OWNER
+// REGISTER ACCOUNT
 registerForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -88,18 +93,20 @@ registerForm?.addEventListener("submit", async (event) => {
   const password = document.getElementById("registerPassword").value;
   const confirmPassword = document.getElementById("confirmPassword").value;
 
+  if (!fullName || !businessName || !email || !password) {
+    showMessage("Please complete all fields.");
+    return;
+  }
+
   if (password !== confirmPassword) {
     showMessage("Passwords do not match.");
     return;
   }
 
-  if (!fullName || !businessName) {
-    showMessage("Please complete all fields.");
-    return;
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Creating account...";
   }
-
-  button.disabled = true;
-  button.textContent = "Creating account...";
 
   try {
     const result = await createUserWithEmailAndPassword(
@@ -114,11 +121,10 @@ registerForm?.addEventListener("submit", async (event) => {
       displayName: fullName
     });
 
-    // Save business owner profile in Firestore
     await setDoc(doc(db, "users", user.uid), {
-      fullName: fullName,
-      businessName: businessName,
-      email: email,
+      fullName,
+      businessName,
+      email,
       createdAt: serverTimestamp()
     });
 
@@ -131,21 +137,23 @@ registerForm?.addEventListener("submit", async (event) => {
 
     const messages = {
       "auth/email-already-in-use": "This email is already registered.",
-      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/invalid-email": "Please enter a valid email.",
       "auth/weak-password": "Please choose a stronger password.",
       "auth/network-request-failed": "Check your internet connection.",
-      "permission-denied": "Database permission denied. Check Firestore rules."
+      "permission-denied": "Check your Firestore database rules."
     };
 
-    showMessage(messages[error.code] || "Registration failed. Please try again.");
+    showMessage(messages[error.code] || "Registration failed.");
 
   } finally {
-    button.disabled = false;
-    button.textContent = "Create My Account →";
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Create My Account →";
+    }
   }
 });
 
-// 5. LOGIN EXISTING USER
+// LOGIN ACCOUNT
 loginForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -154,8 +162,10 @@ loginForm?.addEventListener("submit", async (event) => {
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
 
-  button.disabled = true;
-  button.textContent = "Logging in...";
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Logging in...";
+  }
 
   try {
     await signInWithEmailAndPassword(auth, email, password);
@@ -170,19 +180,21 @@ loginForm?.addEventListener("submit", async (event) => {
       "auth/invalid-email": "Please enter a valid email.",
       "auth/user-not-found": "Account not found.",
       "auth/wrong-password": "Incorrect password.",
-      "auth/too-many-requests": "Too many attempts. Try again later.",
+      "auth/too-many-requests": "Try again later.",
       "auth/network-request-failed": "Check your internet connection."
     };
 
-    showMessage(messages[error.code] || "Login failed. Please try again.");
+    showMessage(messages[error.code] || "Login failed.");
 
   } finally {
-    button.disabled = false;
-    button.textContent = "Login to BookEase →";
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Login to BookEase →";
+    }
   }
 });
 
-// 6. FORGOT PASSWORD
+// FORGOT PASSWORD
 forgotPassword?.addEventListener("click", async () => {
   const email = document.getElementById("loginEmail").value.trim();
 
@@ -194,36 +206,38 @@ forgotPassword?.addEventListener("click", async () => {
   try {
     await sendPasswordResetEmail(auth, email);
 
-    showMessage(
-      "If an account exists for this address, a password reset email will be sent.",
-      "success"
-    );
+    showMessage("Password reset email sent if the account exists.", "success");
 
   } catch (error) {
     console.error(error);
-
-    showMessage(
-      "Unable to send reset email. Check your email and Firebase settings."
-    );
+    showMessage("Unable to send reset email. Check Firebase settings.");
   }
 });
 
-// 7. AUTHENTICATION STATE
-onAuthStateChanged(auth, (user) => {
+// AUTHENTICATION STATE
+const isDashboard = window.location.pathname.endsWith("dashboard.html");
+const isAuthPage = window.location.pathname.endsWith("auth.html");
 
-  const isDashboard = window.location.pathname.endsWith("dashboard.html");
-  const isAuthPage = window.location.pathname.endsWith("auth.html");
+onAuthStateChanged(auth, (user) => {
 
   if (isDashboard && !user) {
     window.location.replace("auth.html");
+    return;
   }
 
   if (isAuthPage && user) {
     window.location.replace("dashboard.html");
+    return;
+  }
+
+  const userNameElement = document.getElementById("userName");
+
+  if (userNameElement && user) {
+    userNameElement.textContent = user.displayName || user.email;
   }
 });
 
-// 8. LOGOUT FUNCTION
+// LOGOUT
 const logoutButton = document.getElementById("logoutButton");
 
 logoutButton?.addEventListener("click", async () => {
@@ -231,16 +245,7 @@ logoutButton?.addEventListener("click", async () => {
     await signOut(auth);
     window.location.replace("auth.html");
   } catch (error) {
-    console.error("Logout error:", error);
+    console.error(error);
     alert("Unable to log out. Please try again.");
-  }
-});
-
-// 9. DISPLAY LOGGED-IN USER
-const userNameElement = document.getElementById("userName");
-
-onAuthStateChanged(auth, async (user) => {
-  if (user && userNameElement) {
-    userNameElement.textContent = user.displayName || user.email;
   }
 });
