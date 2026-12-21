@@ -206,7 +206,10 @@ forgotPassword?.addEventListener("click", async () => {
   try {
     await sendPasswordResetEmail(auth, email);
 
-    showMessage("Password reset email sent if the account exists.", "success");
+    showMessage(
+      "Password reset email sent if the account exists.",
+      "success"
+    );
 
   } catch (error) {
     console.error(error);
@@ -214,26 +217,13 @@ forgotPassword?.addEventListener("click", async () => {
   }
 });
 
-// AUTHENTICATION STATE
-const isDashboard = window.location.pathname.endsWith("dashboard.html");
-const isAuthPage = window.location.pathname.endsWith("auth.html");
-
+// SECTION 7: AUTHENTICATION STATE LISTENER
 onAuthStateChanged(auth, (user) => {
+  const isDashboard =
+    window.location.pathname.endsWith("dashboard.html");
 
   if (isDashboard && !user) {
     window.location.replace("auth.html");
-    return;
-  }
-
-  if (isAuthPage && user) {
-    window.location.replace("dashboard.html");
-    return;
-  }
-
-  const userNameElement = document.getElementById("userName");
-
-  if (userNameElement && user) {
-    userNameElement.textContent = user.displayName || user.email;
   }
 });
 
