@@ -78,6 +78,14 @@ function showTab(tab) {
   }
 }
 
+// INITIAL MODE FROM URL
+const initialMode = new URLSearchParams(window.location.search).get("mode");
+
+if (initialMode === "register") {
+  showTab("register");
+}
+
+// LOGIN AND REGISTER TAB BUTTONS
 loginTab?.addEventListener("click", () => showTab("login"));
 registerTab?.addEventListener("click", () => showTab("register"));
 
