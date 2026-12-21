@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | BookEase</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dash-page {
+      min-height: 100vh;
+      padding: 30px;
+      background: var(--bg);
+    }
+
+    .dash-header {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .dash-content {
+      max-width: 1100px;
+      margin: 80px auto;
+    }
+
+    .dash-welcome {
+      font-size: clamp(28px, 5vw, 42px);
+      margin-bottom: 12px;
+    }
+
+    .dash-description {
+      color: var(--muted);
+      margin-bottom: 35px;
+    }
+
+    .dash-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 30px;
+      border-radius: 16px;
+    }
+
+    .dash-panel h2 {
+      margin-bottom: 12px;
+    }
+
+    .dash-panel p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .logout-btn {
+      background: #24203e;
+      color: white;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 17px;
+      cursor: pointer;
+    }
+
+    @media(max-width: 500px) {
+      .dash-page {
+        padding: 20px;
+      }
+
+      .dash-content {
+        margin-top: 55px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="dash-page">
+
+    <header class="dash-header">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">B</span>
+        BookEase<span class="dot">.</span>
+      </a>
+
+      <button class="logout-btn" id="logoutButton">
+        Log out ↗
+      </button>
+    </header>
+
+    <section class="dash-content">
+
+      <span class="eyebrow">BUSINESS WORKSPACE</span>
+
+      <h1 class="dash-welcome">
+        Welcome, <span id="userName">Loading...</span>!
+      </h1>
+
+      <p class="dash-description">
+        Your business journey starts here.
+      </p>
+
+      <div class="dash-panel">
+        <h2>Your dashboard is ready!</h2>
+        <p>
+          Your BookEase account is connected.
+          In our next step, we'll build your real business dashboard,
+          including services, booking calendar and customer management.
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="auth.js"></script>
+
+</body>
+</html>
